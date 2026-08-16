@@ -4,10 +4,11 @@ export const connectToDatabase = async () => {
     try {
         await mongoose.connect(connectionString);
         console.log('Connected to octofit_db');
+        return true;
     }
     catch (error) {
-        console.error('Error connecting to octofit_db:', error);
-        process.exit(1);
+        console.error('Unable to connect to octofit_db. Continuing without database for local API testing.', error);
+        return false;
     }
 };
 mongoose.connection.on('error', console.error.bind(console, 'connection error:'));
